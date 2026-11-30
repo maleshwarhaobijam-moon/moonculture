@@ -18,7 +18,7 @@ const say=(x,y,t,col)=>{const d=document.createElement('div');d.className='say';
 
 /* hype meter, levels, badges, sound */
 const LV=['Newbie','Creator','Trendsetter','Viral','Moon Legend'];
-const BADGES=[['lv2','Creator','Reach level 2'],['lv3','Trendsetter','Reach level 3'],['lv4','Viral','Reach level 4'],['lv5','Moon Legend','Reach level 5'],['catch','Viral Catcher','Score 25+ in Catch the Viral Post'],['mix','Mix Maker','Send a creator mix to your brief'],['stars','Star Hunter','Find all 8 hidden stars'],['toy','Toy Boss','Drop 25 things in the toy box']];
+const BADGES=[['lv2','Creator','Reach level 2'],['lv3','Trendsetter','Reach level 3'],['lv4','Viral','Reach level 4'],['lv5','Moon Legend','Reach level 5'],['catch','Viral Catcher','Score 25+ in Catch the Viral Post'],['mix','Mix Maker','Send a creator mix to your brief'],['stars','Star Hunter','Find all 8 hidden stars'],['toy','Toy Boss','Drop 25 things in the toy box'],['run','Moon Runner','Score 300+ in Moon Run']];
 const st={h:0,L:1,badges:{},best:0,stars:{},drops:0,snd:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('mc_game')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('mc_game',JSON.stringify(st))}catch(e){}};
@@ -50,7 +50,7 @@ mod('hint',()=>{const a=$('#hero .actions');if(a)a.insertAdjacentHTML('afterend'
 
 /* tap anywhere = sparkles */
 mod('tap',()=>{
-  const skip='a,button,input,textarea,select,label,#catch,#shelf,.mixer,.starhunt,#play,#svcPanel,.toy,.gal,[role=tab],.flip,.card,.it,.logocard,.chipb,.cc,.scene,.seat,.node,.stk,.pkg,#hype';
+  const skip='a,button,input,textarea,select,label,#catch,#runov,#shelf,.mixer,.starhunt,#play,#svcPanel,.toy,.gal,[role=tab],.flip,.card,.it,.logocard,.chipb,.cc,.scene,.seat,.node,.stk,.pkg,#hype';
   let t=0;
   document.addEventListener('pointerdown',e=>{
     if(e.target.closest&&e.target.closest(skip))return;

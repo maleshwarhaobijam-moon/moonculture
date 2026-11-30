@@ -65,6 +65,20 @@ mod('catch',()=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)close()});
 });
 
+/* ============ GAME 3: MOON RUN (endless runner) ============ */
+mod('run',()=>{
+  if(!window.MoonRun)return;const cb=$('#catchBtn');if(!cb)return;
+  const btn=document.createElement('button');btn.type='button';btn.className='gbtn';btn.id='runBtn';btn.innerHTML='▶ Play: Moon Run';cb.after(btn);
+  const ov=document.createElement('div');ov.id='runov';ov.hidden=true;
+  ov.innerHTML='<button type="button" class="cg-x" aria-label="Close game">✕</button><div class="run-box"><div class="run-h">Moon Run</div><canvas id="runC" width="800" height="240"></canvas><p class="run-p">Space, Up arrow or tap to jump. Hold for a higher jump.</p></div>';
+  document.body.appendChild(ov);
+  let g=null;
+  const open=()=>{ov.hidden=false;document.body.style.overflow='hidden';g=MoonRun.mount($('#runC'),{onOver:s=>{MC.add(Math.min(40,Math.round(s/8)));if(s>=300)MC.badge('run');MC.sfx('bad');MC.buzz(60)},onMilestone:()=>{MC.sfx('star');MC.buzz(10)},onJump:()=>MC.sfx('tick')});setTimeout(()=>g&&g.resize(),50)};
+  const close=()=>{if(g){g.destroy();g=null}ov.hidden=true;document.body.style.overflow=''};
+  btn.addEventListener('click',()=>{open();MC.add(2)});$('.cg-x',ov).onclick=close;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+});
+
 /* ============ GAME 2: BUILD YOUR CREATOR MIX ============ */
 mod('mixer',()=>{
   const wraps=$$('#creators .wrap');if(!wraps.length)return;

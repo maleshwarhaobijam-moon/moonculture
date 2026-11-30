@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · Moon Culture</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#f7f6f3;color:#0e0e0e;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 16px;text-align:center}
+.strip{position:fixed;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#fee129 20%,#fda162 20% 40%,#fd5645 40% 60%,#dd7ae8 60% 80%,#0078fe 80%)}
+img{height:54px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(64px,14vw,150px);line-height:.9}
+h1 em{color:#0078fe}
+p{max-width:460px;color:#555;line-height:1.5}
+.game{width:min(820px,100%);border:3px solid #0e0e0e;border-radius:28px;background:#f7f6f3;box-shadow:6px 6px 0 #0e0e0e;overflow:hidden;touch-action:manipulation}
+canvas{display:block;width:100%;aspect-ratio:800/240;cursor:pointer}
+.btn{display:inline-block;background:#fee129;color:#000;text-decoration:none;font-weight:600;border:2px solid #0e0e0e;box-shadow:3px 3px 0 #0e0e0e;border-radius:99px;padding:13px 24px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0e0e0e}
+small{color:#888}
+</style></head><body>
+<div class="strip"></div>
+<img src="/logo.png" alt="Moon Culture">
+<h1>4<em>0</em>4</h1>
+<p>This page floated off to the moon. While you're here, see how far you can run.</p>
+<div class="game"><canvas id="c" width="800" height="240" aria-label="Moon Run game. Press space or tap to jump."></canvas></div>
+<small>Space, Up arrow or tap to jump</small>
+<a class="btn" href="/">Back to Moon Culture</a>
+<script src="/runner.js"></script>
+<script>MoonRun.mount(document.getElementById('c'))</script>
+</body></html>
