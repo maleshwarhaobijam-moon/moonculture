@@ -460,3 +460,9 @@ html,body{overflow-x:clip}
 .run-h{font-family:var(--serif);font-size:34px;line-height:1;margin-bottom:10px;color:#0e0e0e}
 #runC{display:block;width:100%;aspect-ratio:800/240;border-radius:18px;cursor:pointer}
 .run-p{margin-top:10px;font-size:13px;color:#666}
+.toy-area.sling{touch-action:none}
+.toy-area .sl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.toy-area .sl[hidden]{display:none}
+.tbit.box{border-radius:7px;cursor:default}
+.mghost{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:.92;margin:0;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.mx-slots{padding:6px;margin-left:-6px;border-radius:50px;transition:background .15s}.mx-slots.over{background:rgba(0,120,254,.18)}
+.mchip{touch-action:manipulation}

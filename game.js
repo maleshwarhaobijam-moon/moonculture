@@ -86,7 +86,7 @@ mod('mixer',()=>{
   const ADJ=['Everyday','Foodie','Glow','Runway','Move','Wanderer','Techie','Local','Content'];
   const data=cards.map((c,i)=>({name:$('h3',c).textContent,sym:$('.ill use',c).getAttribute('href'),bg:c.style.background,a:c.style.getPropertyValue('--a'),b:c.style.getPropertyValue('--b'),adj:ADJ[i]||'Creator'}));
   const box=document.createElement('div');box.className='mixer';
-  box.innerHTML=`<div class="mx-h"><b>Build your creator mix</b><span>Tap up to 5 creator types. We'll name your squad.</span></div>
+  box.innerHTML=`<div class="mx-h"><b>Build your creator mix</b><span>Tap or drag up to 5 creator types into the slots. We'll name your squad.</span></div>
   <div class="mx-slots">${[0,1,2,3,4].map(i=>`<button type="button" class="slot" data-s="${i}" aria-label="Empty slot ${i+1}"></button>`).join('')}</div>
   <div class="mx-name" id="mxName">Pick your first creator</div>
   <div class="mx-chips">${data.map((d,i)=>`<button type="button" class="mchip" data-i="${i}" style="background:${d.bg};--a:${d.a};--b:${d.b}"><svg viewBox="0 0 200 160"><use href="${d.sym}"/></svg><span>${d.name}</span></button>`).join('')}</div>
@@ -100,7 +100,9 @@ mod('mixer',()=>{
     $('#mxName').textContent=nameFor();$('#mxSend').disabled=pick.length<2;
     if(ani!=null)gsap.fromTo($$('.slot',box)[ani],{scale:.4,rotation:-20},{scale:1,rotation:0,duration:.6,ease:'elastic.out(1,.4)'});
   };
+  let sup=false;
   box.addEventListener('click',e=>{
+    if(sup){sup=false;return}
     const c=e.target.closest('.mchip'),s=e.target.closest('.slot');
     if(c){const i=+c.dataset.i,at=pick.indexOf(i);
       if(at>=0){pick.splice(at,1);render()}
@@ -109,6 +111,22 @@ mod('mixer',()=>{
         if(pick.length===5){MC.say(e.clientX,e.clientY-30,'Full squad!','#fee129');MC.rain(40);MC.add(5)}}}
     else if(s&&s.classList.contains('full')){pick.splice(+s.dataset.s,1);render()}
   });
+  /* mouse/pen drag from chip to slots (touch users tap) */
+  box.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||e.button!==0)return;const c=e.target.closest('.mchip');if(!c)return;
+    const i=+c.dataset.i,sx=e.clientX,sy=e.clientY;let ghost=null;
+    const mv=ev=>{
+      if(!ghost){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<7)return;ghost=c.cloneNode(true);ghost.classList.add('mghost');ghost.style.width=c.offsetWidth+'px';document.body.appendChild(ghost);document.body.style.userSelect='none'}
+      ghost.style.transform=`translate(${ev.clientX-c.offsetWidth/2}px,${ev.clientY-30}px) rotate(-4deg)`;
+      const t=document.elementFromPoint(ev.clientX,ev.clientY);$('.mx-slots',box).classList.toggle('over',!!(t&&t.closest('.mx-slots')))};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);document.body.style.userSelect='';
+      if(!ghost)return;sup=true;setTimeout(()=>{sup=false},0);ghost.remove();$('.mx-slots',box).classList.remove('over');
+      const t=document.elementFromPoint(ev.clientX,ev.clientY);
+      if(t&&t.closest('.mx-slots')){
+        if(pick.includes(i)){MC.say(ev.clientX,ev.clientY,'Already in your squad','#fda162')}
+        else if(pick.length>=5){MC.say(ev.clientX,ev.clientY,'Squad is full','#fd5645');MC.sfx('bad')}
+        else{pick.push(i);render(pick.length-1);MC.burst(ev.clientX,ev.clientY,14);MC.sfx('pop');MC.add(2);if(pick.length===5){MC.say(ev.clientX,ev.clientY-30,'Full squad!','#fee129');MC.rain(40);MC.add(5)}}}};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up)});
   $('#mxClear').onclick=()=>{pick=[];render()};
   $('#mxSend').onclick=e=>{
     const f=$('#f-who');if(!f||pick.length<2)return;

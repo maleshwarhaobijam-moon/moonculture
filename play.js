@@ -108,7 +108,7 @@ mod('toy',()=>{
   if(!window.Matter)return;
   const wrap=$('#plan .wrap');if(!wrap)return;
   const sec=document.createElement('div');sec.className='toy';
-  sec.innerHTML='<div class="toy-h"><div><b>Bored? Play.</b><span>Drop creators, poke them'+(fine?', drag them around':'')+'.</span></div><div class="toy-ctl"><button class="btn solid" type="button" id="tDrop">Drop a creator</button><button class="btn" type="button" id="tG">Zero-G</button><button class="btn" type="button" id="tS">Shake</button><button class="btn" type="button" id="tClr">Clear</button></div></div><div class="toy-area" id="tArea"><span class="toy-hint">tap the floor to poke</span></div>';
+  sec.innerHTML='<div class="toy-h"><div><b>Bored? Play.</b><span>Drop creators, poke them'+(fine?', drag them around':'')+'.</span></div><div class="toy-ctl"><button class="btn solid" type="button" id="tDrop">Drop a creator</button><button class="btn" type="button" id="tG">Zero-G</button><button class="btn" type="button" id="tS">Shake</button><button class="btn" type="button" id="tSl">Slingshot</button><button class="btn" type="button" id="tClr">Clear</button></div></div><div class="toy-area" id="tArea"><span class="toy-hint">tap the floor to poke</span><svg class="sl" hidden><line id="slL" stroke="#fee129" stroke-width="5" stroke-linecap="round"/><circle id="slA" r="9" fill="#fee129" stroke="#0e0e0e" stroke-width="3"/></svg></div>';
   wrap.appendChild(sec);
   const area=$('#tArea');
   const {Engine,World,Bodies,Body,Mouse,MouseConstraint,Query}=Matter;
@@ -129,8 +129,29 @@ mod('toy',()=>{
     if(bodies.length>48){const o=bodies.shift();World.remove(engine.world,o);o.el.remove()}
   };
   if(fine){const m=Mouse.create(area);['mousewheel','DOMMouseScroll','wheel'].forEach(ev=>area.removeEventListener(ev,m.mousewheel));World.add(engine.world,MouseConstraint.create(engine,{mouse:m,constraint:{stiffness:.2,render:{visible:false}}}))}
+  /* slingshot */
+  let sling=false,pull=null,fired=0;const AX=()=>({x:70,y:H-90});
+  const sv=$('.sl',area),sL=$('#slL'),sA=$('#slA');
+  const drawSl=pt=>{const a=AX();sA.setAttribute('cx',pt?pt.x:a.x);sA.setAttribute('cy',pt?pt.y:a.y);sL.setAttribute('x1',a.x);sL.setAttribute('y1',a.y);sL.setAttribute('x2',pt?pt.x:a.x);sL.setAttribute('y2',pt?pt.y:a.y)};
+  const tower=()=>{const bw=38,bx=W*.72,rows=[5,4,3,2,1];rows.forEach((n,r)=>{for(let c=0;c<n;c++){const x=bx+(c-(n-1)/2)*(bw+2),y=H-bw/2-r*(bw+1)-2;const el=document.createElement('div');el.className='tbit box';el.style.cssText=`width:${bw}px;height:${bw}px;background:${PAL[(r+c)%5]}`;area.appendChild(el);
+    const b=Bodies.rectangle(x,y,bw,bw,{chamfer:{radius:5},restitution:.2,friction:.6,frictionStatic:.9});b.el=el;b.w=bw;b.h=bw;b.tower=1;b.ox=x;b.oy=y;bodies.push(b);World.add(engine.world,b)}})};
+  const killTower=()=>{for(let i=bodies.length-1;i>=0;i--)if(bodies[i].tower){World.remove(engine.world,bodies[i]);bodies[i].el.remove();bodies.splice(i,1)}};
+  $('#tSl').onclick=e=>{sling=!sling;const b=e.currentTarget;b.classList.toggle('on',sling);b.textContent=sling?'Slingshot on':'Slingshot';area.classList.toggle('sling',sling);sv.hidden=!sling;
+    if(sling){drawSl();tower();$('.toy-hint',area).textContent='drag back from the dot, release to fling';add(2)}else{killTower();$('.toy-hint',area).textContent='tap the floor to poke'}};
+  const fling=pt=>{const a=AX(),dx=a.x-pt.x,dy=a.y-pt.y;if(Math.hypot(dx,dy)<14)return;
+    const r=20,b=Bodies.circle(a.x,a.y,r,{restitution:.5,friction:.2,density:.004});const el=document.createElement('div');el.className='tbit';el.style.cssText=`width:${r*2}px;height:${r*2}px;background:#fee129`;el.innerHTML='<svg><use href="#i-heart"/></svg>';area.appendChild(el);b.el=el;b.w=b.h=r*2;bodies.push(b);World.add(engine.world,b);
+    Body.setVelocity(b,{x:dx*.26,y:dy*.26});buzz(20);add(2);MC.sfx('tick');fired++;
+    setTimeout(()=>{const moved=bodies.filter(o=>o.tower&&Math.hypot(o.position.x-o.ox,o.position.y-o.oy)>70).length;if(moved>=5){say(area.getBoundingClientRect().left+W*.6,area.getBoundingClientRect().top+40,'Knockdown!','#fee129');MC.burst(innerWidth/2,innerHeight/2,50);add(8)}},1800)};
+  area.addEventListener('pointermove',e=>{if(!pull)return;const r=area.getBoundingClientRect(),a=AX();let x=e.clientX-r.left,y=e.clientY-r.top,dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy);if(d>110){x=a.x+dx/d*110;y=a.y+dy/d*110}pull.pt={x,y};drawSl(pull.pt)});
+  const endPull=()=>{if(!pull)return;const pt=pull.pt;pull=null;drawSl();if(pt)fling(pt)};
+  area.addEventListener('pointerup',endPull);area.addEventListener('pointercancel',()=>{pull=null;drawSl()});
   area.addEventListener('pointerdown',e=>{
     const r=area.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(sling){const a=AX();if(Math.hypot(x-a.x,y-a.y)<80){pull={pt:null};try{area.setPointerCapture(e.pointerId)}catch(_){}e.stopPropagation();return}}
+  },true);
+  area.addEventListener('pointerdown',e=>{
+    const r=area.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(pull)return;
     if(Query.point(bodies,{x,y}).length)return;
     bodies.forEach(b=>{const dx=b.position.x-x,dy=b.position.y-y,d=Math.hypot(dx,dy)||1;if(d<170){Body.setVelocity(b,{x:dx/d*13,y:Math.min(-6,dy/d*13-6)});Body.setAngularVelocity(b,(Math.random()-.5)*.5)}});
     spawn(x,Math.max(30,y));add(1);
@@ -140,7 +161,7 @@ mod('toy',()=>{
   $('#tG').onclick=e=>{zero=!zero;engine.gravity.y=zero?0:1.1;e.currentTarget.classList.toggle('on',zero);e.currentTarget.textContent=zero?'Gravity back':'Zero-G';
     bodies.forEach(b=>Body.setVelocity(b,{x:(Math.random()-.5)*8,y:zero?-6-Math.random()*4:0}));add(3)};
   $('#tS').onclick=()=>{bodies.forEach(b=>Body.setVelocity(b,{x:(Math.random()-.5)*22,y:-8-Math.random()*14}));buzz(30);add(2)};
-  $('#tClr').onclick=()=>{bodies.splice(0).forEach(b=>{World.remove(engine.world,b);b.el.remove()})};
+  $('#tClr').onclick=()=>{bodies.splice(0).forEach(b=>{World.remove(engine.world,b);b.el.remove()});if(sling)tower()};
   let vis=false,started=false,last=performance.now();
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started){started=true;for(let i=0;i<9;i++)setTimeout(()=>spawn(),i*140)}},{threshold:.2}).observe(area);
   const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(16.667,t-last);last=t;if(!vis)return;Engine.update(engine,dt||16);
