@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon Culture · Influencer Marketing & Creator Experiences</title>
+<meta name="theme-color" content="#0078fe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z" fill="currentColor"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M21 3 3 10.500l6.500 2.500L12 20z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor"/></symbol>
+  <symbol id="i-user" viewBox="0 0 48 48"><circle cx="24" cy="18" r="9" fill="#0e0e0e"/><path d="M6 46c0-12 8-18 18-18s18 6 18 18z" fill="#0e0e0e"/></symbol>
+
+  <!-- creator illustrations: colours come from --a / --b on the parent -->
+  <symbol id="s-life" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="34" cy="32" r="14" fill="var(--b)"/>
+    <rect x="34" y="62" width="132" height="44" rx="14" fill="var(--b)"/>
+    <rect x="22" y="80" width="32" height="50" rx="14" fill="var(--a)"/><rect x="146" y="80" width="32" height="50" rx="14" fill="var(--a)"/>
+    <rect x="44" y="88" width="112" height="42" rx="12" fill="var(--a)"/>
+    <path d="M58 130v14M142 130v14" fill="none"/>
+    <path d="M100 74h0" /><path d="M172 56c0-16 12-26 24-28-1 16-8 28-24 28z" fill="var(--b)"/><path d="M172 56v22" fill="none"/></g></symbol>
+  <symbol id="s-food" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M122 14l32 58M140 10l34 60" fill="none" stroke-width="4"/>
+    <path d="M32 80h136a68 56 0 0 1-136 0z" fill="var(--a)"/>
+    <path d="M48 80c8-16 20-16 28 0s20 16 28 0 20-16 28 0 14 10 18 0" fill="none"/>
+    <circle cx="84" cy="106" r="9" fill="var(--b)"/><circle cx="118" cy="116" r="7" fill="var(--b)"/>
+    <path d="M62 64c-6-8 6-12 0-22M90 64c-6-8 6-12 0-22" fill="none" class="steam"/></g></symbol>
+  <symbol id="s-beauty" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="52" y="92" width="46" height="56" rx="6" fill="var(--a)"/><rect x="58" y="68" width="34" height="26" fill="#fff"/>
+    <path d="M60 68V40l15-18 15 14v32z" fill="var(--b)"/>
+    <circle cx="142" cy="106" r="36" fill="var(--b)"/><circle cx="142" cy="106" r="23" fill="#fff"/><path d="M130 98l22 18" fill="none"/>
+    <path d="M168 26l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/></g></symbol>
+  <symbol id="s-fash" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 38V26a10 10 0 1 1 10 10" fill="none"/><path d="M100 38L36 76h128z" fill="var(--b)"/>
+    <path d="M78 84h44l8 20 22 44H48l22-44z" fill="var(--a)"/><path d="M70 104h60" fill="none"/>
+    <circle cx="100" cy="116" r="5" fill="#fff"/></g></symbol>
+  <symbol id="s-fit" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-24 100 84)">
+    <rect x="50" y="76" width="100" height="12" rx="6" fill="#fff"/>
+    <rect x="30" y="50" width="26" height="64" rx="8" fill="var(--a)"/><rect x="144" y="50" width="26" height="64" rx="8" fill="var(--a)"/>
+    <rect x="14" y="62" width="18" height="40" rx="6" fill="var(--b)"/><rect x="168" y="62" width="18" height="40" rx="6" fill="var(--b)"/></g>
+    <g fill="var(--b)" stroke="#0e0e0e" stroke-width="3"><path d="M168 24c-6 10-6 14 0 14s6-4 0-14z"/><path d="M148 14c-5 8-5 12 0 12s5-4 0-12z"/></g></symbol>
+  <symbol id="s-trav" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 58V40a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v18" fill="none"/>
+    <rect x="46" y="58" width="108" height="76" rx="14" fill="var(--a)"/>
+    <path d="M78 58v76M122 58v76" fill="none"/><circle cx="62" cy="96" r="7" fill="var(--b)"/><circle cx="138" cy="84" r="8" fill="#fff"/>
+    <path d="M64 134v10M136 134v10" fill="none"/>
+    <path d="M150 22l30-6-14 18-6-4-8 10z" fill="var(--b)"/></g></symbol>
+  <symbol id="s-tech" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="40" y="26" width="120" height="84" rx="8" fill="#0e0e0e"/><rect x="48" y="34" width="104" height="68" rx="4" fill="var(--b)"/>
+    <path d="M60 50h30M60 62h50M60 74h24" stroke="#fff" fill="none"/><circle cx="130" cy="72" r="12" fill="var(--a)"/>
+    <path d="M22 118h156l-10 16H32z" fill="var(--a)"/></g></symbol>
+  <symbol id="s-local" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="100" cy="138" rx="56" ry="12" fill="none" stroke-dasharray="4 6"/><ellipse cx="100" cy="138" rx="30" ry="6" fill="var(--b)"/>
+    <path d="M100 14c-26 0-44 18-44 42 0 30 44 74 44 74s44-44 44-74c0-24-18-42-44-42z" fill="var(--a)"/>
+    <circle cx="100" cy="56" r="18" fill="#fff"/></g></symbol>
+  <symbol id="s-ugc" viewBox="0 0 200 160"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="44" cy="62" r="26" fill="none" stroke="var(--b)" stroke-width="12"/><circle cx="44" cy="62" r="26" fill="none"/><path d="M44 90v50M26 142h36" fill="none"/>
+    <rect x="86" y="14" width="68" height="124" rx="16" fill="#fff"/><rect x="93" y="30" width="54" height="92" rx="8" fill="var(--a)"/>
+    <circle cx="106" cy="42" r="5" fill="#fd5645" stroke="none"/><path d="M110 68l22 14-22 14z" fill="#fff"/>
+    <path d="M168 40c0-8 10-8 10 0 0 6-10 12-10 12s-10-6-10-12c0-8 10-8 10 0z" fill="var(--b)"/></g></symbol>
+
+  <!-- meetup scenes (viewBox 0 0 240 300) -->
+  <symbol id="m-dinner" viewBox="0 0 240 300"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 40Q120 90 230 40" fill="none"/>
+    <g class="blink"><circle cx="40" cy="58" r="8" fill="#fee129"/><circle cx="80" cy="72" r="8" fill="#fff"/><circle cx="120" cy="76" r="8" fill="#fee129"/><circle cx="160" cy="72" r="8" fill="#fff"/><circle cx="200" cy="58" r="8" fill="#fee129"/></g>
+    <ellipse cx="120" cy="226" rx="104" ry="28" fill="#fff"/>
+    <path d="M16 226v50h208v-50" fill="var(--a)"/>
+    <ellipse cx="62" cy="228" rx="26" ry="8" fill="var(--b)"/><ellipse cx="178" cy="228" rx="26" ry="8" fill="var(--b)"/><ellipse cx="120" cy="240" rx="26" ry="8" fill="var(--b)"/>
+    <rect x="112" y="166" width="16" height="52" rx="3" fill="#fff"/>
+    <path class="flame" d="M120 134c-10 12-6 26 0 26s10-14 0-26z" fill="#fd5645"/>
+    <path d="M70 176v36M62 176h16l-2 14h-12z" fill="none"/><path d="M174 176v36M166 176h16l-2 14h-12z" fill="none"/></g></symbol>
+  <symbol id="m-cafe" viewBox="0 0 240 300"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g class="steam2" fill="none" stroke-width="5"><path d="M92 120c-14-16 14-26 0-46"/><path d="M120 116c-14-16 14-26 0-46"/><path d="M148 120c-14-16 14-26 0-46"/></g>
+    <ellipse cx="120" cy="246" rx="92" ry="22" fill="#fff"/>
+    <path d="M52 150h136v42a68 56 0 0 1-136 0z" fill="var(--a)"/>
+    <path d="M188 162h14a20 20 0 0 1 0 40h-18" fill="none" stroke-width="6"/>
+    <ellipse cx="120" cy="150" rx="68" ry="14" fill="var(--b)"/>
+    <path d="M120 144c-8-8-18 0-8 8l8 6 8-6c10-8 0-16-8-8z" fill="#fff" stroke-width="2"/></g></symbol>
+  <symbol id="m-store" viewBox="0 0 240 300"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="30" y="100" width="180" height="170" fill="#fff"/>
+    <path d="M20 100l14-52h172l14 52z" fill="var(--a)"/>
+    <path d="M66 48l-6 52M106 48l-2 52M146 48l2 52M186 48l6 52" fill="none"/>
+    <path d="M20 100q15 18 30 0t30 0 30 0 30 0 30 0 30 0 10 0" fill="var(--b)"/>
+    <rect x="48" y="130" width="52" height="90" rx="4" fill="var(--b)"/>
+    <g class="doors"><rect class="dl" x="116" y="130" width="40" height="140" fill="var(--b)"/><rect class="dr" x="156" y="130" width="40" height="140" fill="var(--a)"/></g>
+    <g class="ribbon"><path class="rl" d="M100 206h56" stroke="#fd5645" stroke-width="8" fill="none"/><path class="rr" d="M156 206h44" stroke="#fd5645" stroke-width="8" fill="none"/></g>
+    <g class="balloons"><ellipse cx="20" cy="150" rx="12" ry="16" fill="#fee129"/><path d="M20 166v60" fill="none"/><ellipse cx="222" cy="138" rx="12" ry="16" fill="#dd7ae8"/><path d="M222 154v70" fill="none"/></g></g></symbol>
+  <symbol id="m-product" viewBox="0 0 240 300"><g stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g class="burst"><path d="M120 130l10-34 10 34 34-10-24 24 24 24-34-10-10 34-10-34-34 10 24-24-24-24z" fill="#fee129"/></g>
+    <rect x="52" y="170" width="136" height="100" rx="8" fill="var(--a)"/><path d="M120 170v100" stroke="#fff" stroke-width="10" fill="none"/>
+    <g class="lid"><rect x="42" y="140" width="156" height="36" rx="8" fill="var(--b)"/><path d="M120 140v36" stroke="#fff" stroke-width="10" fill="none"/>
+    <path d="M120 140c-24-30-52-8-30 4zM120 140c24-30 52-8 30 4z" fill="#fff"/></g>
+    <g class="spk"><path d="M40 90l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff"/><path d="M204 72l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/></g></g></symbol>
+</defs>
+</svg>
+
+<!-- ============ GLOBAL LAYERS ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-cols"><i class="ld-col"></i><i class="ld-col"></i><i class="ld-col"></i><i class="ld-col"></i><i class="ld-col"></i></div>
+  <div class="ld-mid">
+    <div class="ld-box"><img class="ld-logo" src="logo.png" alt="">
+      <div class="ld-bars"><i style="background:#fee129"></i><i style="background:#fda162"></i><i style="background:#fd5645"></i><i style="background:#dd7ae8"></i><i style="background:#0078fe"></i></div></div>
+    <div class="ld-count"><span id="ldNum">0</span><small>%</small></div>
+  </div>
+</div>
+<div id="prog"></div>
+<canvas id="fx"></canvas>
+<div id="cur"><span></span></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Moon Culture home" id="logoLink"><img src="logo.png" alt="moon culture"></a>
+    <nav>
+      <a class="hide" href="#brands">Our work</a>
+      <a class="hide" href="#services">Services</a>
+      <a class="hide" href="#packages">Packages</a>
+      <a href="#plan" class="cta mag">Plan a campaign</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="hero">
+  <div class="wrap"><div class="herobox" id="herobox">
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hcopy">
+        <div class="tag" data-in>Influencer marketing &amp; creator experiences</div>
+        <h1 id="h1" class="split-hero"><span class="hw"><span class="hi">Where</span></span> <span class="hw"><span class="hi">brands</span></span> <span class="hw"><span class="hi">meet</span></span> <span class="hw"><span class="hi"><em>creators.</em></span></span></h1>
+        <p data-in>Moon Culture helps brands find the right creators, create content people want to watch, and bring creators and customers closer to the brand through real-world experiences. We plan and manage influencer campaigns, product launches, creator meetups, and ongoing partnerships.</p>
+        <p data-in>From the first brief to the final report, we handle creator research, outreach, campaign coordination, content reviews, and publishing. Every campaign is shaped around your audience, goals, timeline, and budget.</p>
+        <div class="actions" data-in><a class="btn solid mag" href="#plan" data-cur="go">Plan your campaign →</a><a class="btn mag" href="#brands" data-cur="go">See our work</a></div>
+      </div>
+
+      <div class="orbit-wrap">
+        <div class="orbit" id="orbit" aria-hidden="true">
+          <div class="ring r1" style="--d:22s"><div class="sat" style="--a:0deg"><div class="it av" style="--c:#fee129"><svg><use href="#i-user"/></svg></div></div><div class="sat" style="--a:180deg"><div class="it av" style="--c:#dd7ae8"><svg><use href="#i-user"/></svg></div></div></div>
+          <div class="ring r2" style="--d:34s;--dir:reverse"><div class="sat" style="--a:20deg"><div class="it phone"><i></i><svg><use href="#i-play"/></svg></div></div><div class="sat" style="--a:140deg"><div class="it av" style="--c:#fda162"><svg><use href="#i-user"/></svg></div></div><div class="sat" style="--a:260deg"><div class="it chip" style="--c:#fd5645"><svg><use href="#i-heart"/></svg></div></div></div>
+          <div class="ring r3" style="--d:48s"><div class="sat" style="--a:60deg"><div class="it chip" style="--c:#fee129"><svg><use href="#i-comment"/></svg></div></div><div class="sat" style="--a:170deg"><div class="it phone p2"><i></i><svg><use href="#i-play"/></svg></div></div><div class="sat" style="--a:250deg"><div class="it av" style="--c:#fff"><svg><use href="#i-user"/></svg></div></div><div class="sat" style="--a:320deg"><div class="it chip" style="--c:#dd7ae8"><svg><use href="#i-share"/></svg></div></div></div>
+          <div class="o-core"><div class="logocard"><img src="logo.png" alt=""></div></div>
+        </div>
+      </div>
+    </div>
+    <ul class="pillars" data-in>
+      <li><i style="background:#fee129"></i>Brands</li><li><i style="background:#fda162"></i>Creators</li><li><i style="background:#fd5645"></i>Content</li><li><i style="background:#dd7ae8"></i>Experiences</li><li><i style="background:#0078fe"></i>Results</li>
+    </ul>
+    <div class="checker-b"></div>
+  </div></div>
+  <div class="ticker" aria-hidden="true"><div class="track" id="tick"></div></div>
+</div>
+
+<!-- ============ 01 BRANDS ============ -->
+<section id="brands" class="s-white"><div class="wrap">
+  <div class="eyebrow rv"><b>01</b> Brands we've worked with</div>
+  <h2 class="split">Good company. <em>Great collabs.</em></h2>
+  <p class="lede rv">Selected client work across Moon Culture and Moon Creative Media.</p>
+</div>
+  <div class="mq" id="mq" aria-label="Brands we have worked with"></div>
+<div class="wrap">
+  <p class="note rv">Also featured in Our Collaborations · Daily Sushi</p>
+  <p class="note rv" style="margin-top:30px">Want to see our content work? Our reels and full portfolio live on the Moon Creative Media site.</p>
+  <a class="btn portfolio mag rv" id="portBtn" data-cur="go" target="_blank" rel="noopener" href="https://portfolio-mooncreative.vercel.app/">View the Moon Creative Media portfolio →</a>
+</div></section>
+
+<!-- ============ 02 SERVICES (physics) ============ -->
+<section id="services" class="s-dark"><div class="wrap">
+  <div class="eyebrow rv"><b>02</b> What Moon Culture can do</div>
+  <h2 class="split">Built right, <em>every time.</em></h2>
+  <p class="lede rv" id="svcLede">Six ways to work with us. Tap a card to see what we handle.</p>
+  <div class="play" id="play" hidden><span class="play-hint">drag · throw · click</span></div>
+  <div class="svc-panel" id="svcPanel" hidden></div>
+  <div class="cards" id="svc"></div>
+</div></section>
+
+<!-- ============ 03 CREATORS ============ -->
+<section id="creators" class="s-blue"><div class="wrap">
+  <div class="eyebrow rv"><b>03</b> The types of creators we can source</div>
+  <h2 class="split">The right mix <em>for the brief.</em></h2>
+  <p class="lede rv">The creator mix depends on what you want people to see and do. A restaurant opening may need food vloggers and creators with a strong local audience. An athleisure launch may need fitness creators who can show how the pieces move, fashion creators who can style them, and UGC creators who can produce videos for the brand's channels.</p>
+</div>
+  <div class="gal-wrap rv">
+    <div class="gal" id="gal" data-cur="drag"></div>
+    <div class="gal-ctl wrap"><button type="button" id="gPrev" aria-label="Previous" class="mag">←</button><button type="button" id="gNext" aria-label="Next" class="mag">→</button><span class="gal-hint">drag or scroll sideways</span></div>
+  </div>
+<div class="wrap">
+  <div class="sizes rv"><span>Nano</span><span>Micro</span><span>Mid-tier</span><span>Macro</span></div>
+  <p class="note rv">We can shortlist nano, micro, mid-tier, and macro creators. We look at audience location and relevance, content quality, audience response, and fit with the brief when assessing a creator. A campaign can combine several creator types and audience sizes.</p>
+</div></section>
+
+<!-- ============ 04 PROCESS ============ -->
+<section id="process" class="s-peach"><div class="wrap">
+  <div class="eyebrow rv"><b>04</b> How influencer marketing works</div>
+  <h2 class="split">From brief <em>to report.</em></h2>
+  <div class="proc" id="proc"><div class="spine"><i id="spFill"></i><div class="rider" id="rider"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fee129" stroke="#0e0e0e" stroke-width="3"/><circle cx="14" cy="15" r="4" fill="#fda162" stroke="#0e0e0e" stroke-width="2"/><circle cx="25" cy="26" r="3" fill="#fda162" stroke="#0e0e0e" stroke-width="2"/></svg></div></div></div>
+
+  <div class="tabs rv" id="tabs">
+    <div class="tab-list" role="tablist">
+      <button role="tab" id="tb1" aria-controls="tp1" aria-selected="true" class="mag">Campaign goals</button>
+      <button role="tab" id="tb2" aria-controls="tp2" aria-selected="false" class="mag">Collaboration models</button>
+    </div>
+    <div class="tab-panel" id="tp1" role="tabpanel" aria-labelledby="tb1">
+      <table class="tbl">
+        <thead><tr><th>Campaign goal</th><th>What we might plan</th><th>What we can track</th></tr></thead>
+        <tbody>
+          <tr><td>Brand or product awareness</td><td>First impressions, launch reels, demonstrations, and creator stories</td><td>Available views, reach, impressions, and watch time</td></tr>
+          <tr><td>Product consideration</td><td>Tutorials, comparisons where appropriate, routines, and FAQs</td><td>Saves, shares, relevant comments, and available clicks</td></tr>
+          <tr><td>Store or event visits</td><td>Local creator visits, walkthroughs, location tags, and a reason to visit</td><td>RSVPs, tracked reservations, or offer redemptions</td></tr>
+          <tr><td>Enquiries or sales</td><td>Product-led content with a clear offer, creator code, or tracked link</td><td>Clicks, enquiries, redemptions, and attributable orders where tracking is in place</td></tr>
+          <tr><td>Content for the brand</td><td>Creator-produced videos for brand channels, product pages, or ads</td><td>Assets delivered and approved, plus performance where published or promoted</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tab-panel" id="tp2" role="tabpanel" aria-labelledby="tb2" hidden>
+      <div class="models" id="models"></div>
+      <p class="note">Before the work starts, we confirm the <strong>format, number of deliverables, fees, review rounds, dates, disclosures, and usage rights</strong>. For example, publishing a reel on a creator's account and giving the brand permission to use that reel in an ad are two items we scope upfront.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 05 MEETUPS ============ -->
+<section id="meetups" class="s-yellow"><div class="wrap">
+  <div class="eyebrow rv"><b>05</b> Creator meetups by Moon Culture</div>
+  <h2 class="split">Bring creators <em>into the room.</em></h2>
+  <p class="lede rv">We bring creators together to experience your brand firsthand. A meetup can be a small dinner, a café tasting, a first look at a product, a store preview, or a larger brand activation. We build the guest list and format around who you want in the room and what you want them to experience.</p>
+
+  <div class="scenes">
+    <div class="scene rv" style="--bgc:#dd7ae8;--a:#fd5645;--b:#fee129"><small>Format 01</small><svg viewBox="0 0 240 300"><use href="#m-dinner"/></svg><b>Creator dinners</b></div>
+    <div class="scene rv" style="--bgc:#fda162;--a:#fff;--b:#0078fe"><small>Format 02</small><svg viewBox="0 0 240 300"><use href="#m-cafe"/></svg><b>Café previews</b></div>
+    <div class="scene rv" style="--bgc:#0078fe;--a:#fee129;--b:#fd5645;color:#fff"><small>Format 03</small><svg viewBox="0 0 240 300"><use href="#m-store"/></svg><b>Store openings</b></div>
+    <div class="scene rv" style="--bgc:#ff7a66;--a:#0078fe;--b:#fee129"><small>Format 04</small><svg viewBox="0 0 240 300"><use href="#m-product"/></svg><b>Product experiences</b></div>
+  </div>
+
+  <div class="phases">
+    <div class="phase rv"><span class="t" style="background:#fee129">Phase 1</span><h3>Before the meetup</h3><p>Concept, event flow, creator guest list, invitations, RSVPs, and coordination of agreed creator deliverables.</p></div>
+    <div class="phase rv"><span class="t" style="background:#fda162">Phase 2</span><h3>On the day</h3><p>Creator check-in, guest coordination, scheduling for demos or tastings, and photo or video capture where included.</p></div>
+    <div class="phase rv"><span class="t" style="background:#dd7ae8">Phase 3</span><h3>After the meetup</h3><p>Follow-ups, tracking of agreed posts, collection of content links and approved assets, and a recap of attendance and available performance.</p></div>
+  </div>
+
+  <div class="example rv" id="example">
+    <div class="ex-copy">
+      <span class="tag">Example · A Bengaluru café launch</span>
+      <h3>A 10-creator preview tasting</h3>
+      <p>For a new café, we could build a <strong>10-creator campaign</strong> around a preview tasting. We'd shortlist Bengaluru food vloggers, lifestyle creators, and city guides with relevant local audiences. Content could cover what to order, what the space feels like, and who to bring. Each creator's attendance, reels or stories, and publishing dates would be confirmed upfront.</p>
+      <p>A reservation link, map pin, or launch-week offer gives the audience a clear next step. The brand can review confirmed attendance, live content, available views and engagement, and any reservations or redemptions captured through the agreed tracking. The preview tasting and any on-site production would be scoped separately from the campaign package.</p>
+    </div>
+    <div class="ex-stage">
+      <div class="ticket" id="ticket"><div class="tk-top"><small>Preview tasting</small><b>10</b><span>creators</span></div><div class="tk-cut"></div><div class="tk-bot"><small>Bengaluru café launch</small><i class="barcode"></i></div></div>
+      <div class="table-scene" id="seats"><div class="tbl-top"></div></div>
+    </div>
+    <div class="checker-b"></div>
+  </div>
+</div></section>
+
+<!-- ============ 06 PACKAGES ============ -->
+<section id="packages" class="s-red"><div class="wrap">
+  <div class="eyebrow rv"><b>06</b> Campaign packages and investment</div>
+  <h2 class="split">Simple, <em>scoped fees.</em></h2>
+  <div class="pkgs">
+    <div class="pkg tilt hl1" data-cur="view"><div class="glare"></div><h3>Starter Campaign</h3><div class="price">₹<span data-count="25000">25,000</span></div><p>10 creators who confirm participation</p></div>
+    <div class="pkg tilt hl2" data-cur="view"><div class="glare"></div><h3>Extended Campaign</h3><div class="price">₹<span data-count="40000">40,000</span></div><p>20 creators who confirm participation</p></div>
+    <button type="button" class="flip" data-cur="flip"><span class="fi"><span class="ff"><h3>Creator Meetup or Brand Activation</h3><div class="price q">Custom quote</div><em>tap to flip ↻</em></span><span class="fb"><h3>Scope</h3><p>Creator guest list, experience, and deliverables tailored to the event</p></span></span></button>
+    <button type="button" class="flip" data-cur="flip"><span class="fi"><span class="ff"><h3>UGC Production</h3><div class="price q">Custom quote</div><em>tap to flip ↻</em></span><span class="fb"><h3>Scope</h3><p>Asset count, formats, review rounds, and usage tailored to the brief</p></span></span></button>
+    <button type="button" class="flip" data-cur="flip"><span class="fi"><span class="ff"><h3>Ongoing Creator Programme</h3><div class="price q">Custom quote</div><em>tap to flip ↻</em></span><span class="fb"><h3>Scope</h3><p>Monthly creator and deliverable scope</p></span></span></button>
+  </div>
+  <div class="terms">
+    <div class="rv"><b>Starter and Extended fees cover</b>Campaign planning, creator research and shortlisting, outreach, briefing, agreed content reviews, publishing coordination, and campaign reporting. The creator count refers to confirmed participants. The number of posts, formats, platforms, and publishing dates are agreed in the scope.</div>
+    <div class="rv"><b>Quoted separately</b>Creator compensation, products, shipping, applicable taxes, paid media, licensing, extended usage, exclusivity, and other third-party costs. For meetups, event costs such as venue, catering, travel, and on-site production are scoped where applicable.</div>
+  </div>
+  <p class="note rv">Before outreach, we confirm the <strong>scope, costs, payment schedule, timeline, usage rights, and cancellation or rescheduling terms</strong> in writing. Performance reporting depends on the data available from creators and platforms. Reach, engagement, and sales are not guaranteed.</p>
+</div></section>
+
+<!-- ============ 07 PLAN ============ -->
+<section id="plan" class="s-black"><div class="spot" id="spot"></div><div class="wrap">
+  <div class="eyebrow rv"><b>07</b> Let's plan your campaign</div>
+  <h2 class="split mega">Let's plan your <em>campaign.</em></h2>
+  <p class="lede rv">Share <strong>what you're promoting, who you want to reach, when you want to launch, and your working budget</strong>. Moon Culture will use that brief to recommend the campaign format, the creator mix, and the deliverables that fit.</p>
+  <div class="form-grid">
+    <div class="contact-list rv">
+      <div class="h">Moon Culture · Moon Creative Media</div>
+      <div><span>Email</span><a href="mailto:business@mooncreativemedia.in" data-cur="go">business@mooncreativemedia.in</a></div>
+      <div><span>Phone</span><a href="tel:+917892302584" data-cur="go">+91 7892-302584</a></div>
+      <div><span>Moon Culture Instagram</span><a href="https://www.instagram.com/moonculture.in/" target="_blank" rel="noopener" data-cur="go">@moonculture.in</a></div>
+      <div><span>Moon Creative Media Instagram</span><a href="https://www.instagram.com/mooncreativemedia/" target="_blank" rel="noopener" data-cur="go">@mooncreativemedia</a></div>
+      <div><span>Portfolio</span><a href="https://portfolio-mooncreative.vercel.app/" target="_blank" rel="noopener" data-cur="go">Moon Creative Media</a></div>
+    </div>
+    <div class="formtile rv">
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Your name<input id="f-name" required placeholder="Full name" autocomplete="name"></label>
+          <label>Brand / company<input id="f-brand" required placeholder="Brand name" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Email<input id="f-email" type="email" required placeholder="you@brand.com" autocomplete="email"></label>
+          <label>Phone (optional)<input id="f-phone" placeholder="+91" autocomplete="tel"></label>
+        </div>
+        <label>What are you promoting?<textarea id="f-what" required placeholder="Product, launch, event, offer…"></textarea></label>
+        <label>Who do you want to reach?<textarea id="f-who" required placeholder="City, age group, interests…"></textarea></label>
+        <div class="row">
+          <label>When do you want to launch?
+            <select id="f-time" required><option value="">Select</option><option>Within 2 weeks</option><option>2–4 weeks</option><option>1–2 months</option><option>Flexible</option></select>
+          </label>
+          <label>Working budget
+            <select id="f-budget" required><option value="">Select</option><option>Under ₹50,000</option><option>₹50,000 – ₹2,00,000</option><option>₹2,00,000 – ₹5,00,000</option><option>₹5,00,000+</option><option>Not sure yet</option></select>
+          </label>
+        </div>
+        <p class="err" id="err" role="alert">Please fill the required fields.</p>
+        <button class="btn solid mag" type="submit" data-cur="go">Build my brief →</button>
+      </form>
+      <div id="out" aria-live="polite">
+        <b>Your brief is ready.</b>
+        <pre id="brief"></pre>
+        <button class="btn solid" type="button" id="copy">Copy brief</button>
+        <a class="btn" id="mail" href="#">Open in email</a>
+        <p class="note" id="copied" style="display:none">Copied. Send it to business@mooncreativemedia.in or message +91 7892-302584.</p>
+        <p class="note">Nothing is sent from this page. Email or message the brief to us using the details on the left.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<div class="stripe"></div>
+<footer><div class="wrap">
+  <a href="https://www.instagram.com/moonculture.in/" target="_blank" rel="noopener">Instagram · @moonculture.in</a>
+  <span>Brands × creators × experiences.</span>
+  <span>© 2026 Moon Culture · Moon Creative Media</span>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+<a class="stickyCta" href="#plan">Plan your campaign →</a>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/matter.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
