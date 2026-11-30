@@ -16,14 +16,33 @@ const say=(x,y,t,col)=>{const d=document.createElement('div');d.className='say';
   gsap.fromTo(d,{scale:.4,opacity:0,y:10,rotation:-8},{scale:1,opacity:1,y:-34,rotation:(Math.random()-.5)*10,duration:.5,ease:'back.out(2)'});
   gsap.to(d,{opacity:0,y:-80,delay:1.1,duration:.5,onComplete:()=>d.remove()})};
 
-/* hype meter */
-let add=()=>{};
+/* hype meter, levels, badges, sound */
+const LV=['Newbie','Creator','Trendsetter','Viral','Moon Legend'];
+const BADGES=[['lv2','Creator','Reach level 2'],['lv3','Trendsetter','Reach level 3'],['lv4','Viral','Reach level 4'],['lv5','Moon Legend','Reach level 5'],['catch','Viral Catcher','Score 25+ in Catch the Viral Post'],['mix','Mix Maker','Send a creator mix to your brief'],['stars','Star Hunter','Find all 8 hidden stars'],['toy','Toy Boss','Drop 25 things in the toy box']];
+const st={h:0,L:1,badges:{},best:0,stars:{},drops:0,snd:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('mc_game')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mc_game',JSON.stringify(st))}catch(e){}};
+let ac;const sfx=k=>{if(!st.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,notes={pop:[660],win:[523,659,784,1047],bad:[170],star:[880,1175],tick:[520]}[k]||[600];
+  notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k==='bad'?'sawtooth':'sine';o.frequency.value=f;const s0=t+i*.08;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.11,s0+.02);g.gain.exponentialRampToValueAtTime(.0001,s0+.2);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+.22)})}catch(e){}};
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+let add=()=>{},unlock=()=>{},renderShelf=()=>{},setStars=()=>{};
 mod('hype',()=>{
-  const el=document.createElement('div');el.id='hype';el.innerHTML='<svg><use href="#i-star"/></svg><span class="hb"><i></i></span><b>Lv 1</b>';el.title='Tap, poke and play to fill the hype meter';document.body.appendChild(el);
-  const bar=$('i',el),lv=$('b',el);let h=0,L=1;
-  add=n=>{h+=n;
-    if(h>=100){h=0;L++;MC.rain(100);MC.shoot();say(innerWidth/2,innerHeight*.42,'Hype level '+L+'!','#fee129');gsap.fromTo(el,{scale:1.3},{scale:1,duration:.9,ease:'elastic.out(1,.4)'})}
-    bar.style.transform=`scaleX(${h/100})`;lv.textContent='Lv '+L};
+  const el=document.createElement('div');el.id='hype';el.setAttribute('role','button');el.tabIndex=0;el.innerHTML='<svg><use href="#i-star"/></svg><span class="hb"><i></i></span><b>Lv 1</b><small>★ 0/8</small>';el.title='Tap for your badges';document.body.appendChild(el);
+  const shelf=document.createElement('div');shelf.id='shelf';shelf.hidden=true;document.body.appendChild(shelf);
+  const bar=$('i',el),lv=$('b',el),sm=$('small',el);
+  const applyLevel=()=>{const L=st.L;MC.setShape(L>=5?'moon':L>=2?'heart':'star');const c=document.documentElement.classList;c.toggle('lv3',L>=3);c.toggle('lv4',L>=4);c.toggle('lv5',L>=5);lv.textContent='Lv '+L;lv.title=LV[L-1];bar.style.transform=`scaleX(${st.h/100})`};
+  renderShelf=()=>{shelf.innerHTML=`<div class="sh-h"><b>${LV[st.L-1]}</b><span>Level ${st.L} of 5</span><button type="button" class="sh-x" aria-label="Close">✕</button></div><div class="sh-grid">${BADGES.map(b=>`<div class="bdg${st.badges[b[0]]?' on':''}"><i>${st.badges[b[0]]?'★':'🔒'}</i><b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div><div class="sh-f"><button type="button" class="sh-snd">Sound: ${st.snd?'on':'off'}</button><span>Level ups unlock hearts, glow and moons.</span></div>`;
+    $('.sh-x',shelf).onclick=()=>{shelf.hidden=true};$('.sh-snd',shelf).onclick=()=>{st.snd=!st.snd;save();renderShelf();sfx('win')}};
+  unlock=id=>{if(st.badges[id])return;st.badges[id]=1;save();const b=BADGES.find(x=>x[0]===id);if(b){say(innerWidth/2,innerHeight*.35,'Badge: '+b[1],'#fee129');sfx('win');buzz([20,40,20])}renderShelf()};
+  setStars=()=>{sm.textContent='★ '+Object.keys(st.stars).length+'/8'};
+  add=n=>{st.h+=n;sfx('pop');
+    if(st.h>=100){st.h=0;if(st.L<5){st.L++;unlock('lv'+st.L);applyLevel()}
+      MC.rain(100);MC.shoot();say(innerWidth/2,innerHeight*.42,st.L<5?'Level '+st.L+': '+LV[st.L-1]+'!':'Moon Legend party!','#fee129');sfx('win');gsap.fromTo(el,{scale:1.3},{scale:1,duration:.9,ease:'elastic.out(1,.4)'});save()}
+    bar.style.transform=`scaleX(${st.h/100})`;lv.textContent='Lv '+st.L;save()};
+  const tog=()=>{renderShelf();shelf.hidden=!shelf.hidden};
+  el.addEventListener('click',tog);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  applyLevel();renderShelf();setStars();
+  Object.assign(MC,{add:n=>add(n),pop,say,sfx,buzz,badge:id=>unlock(id),state:st,save,setStars:()=>setStars(),renderShelf:()=>renderShelf(),toy:()=>{st.drops++;if(st.drops>=25)unlock('toy');save()}});
 });
 
 /* hero hint */
@@ -31,7 +50,7 @@ mod('hint',()=>{const a=$('#hero .actions');if(a)a.insertAdjacentHTML('afterend'
 
 /* tap anywhere = sparkles */
 mod('tap',()=>{
-  const skip='a,button,input,textarea,select,label,#play,#svcPanel,.toy,.gal,[role=tab],.flip,.card,.it,.logocard,.chipb,.cc,.scene,.seat,.node,.stk,.pkg,#hype';
+  const skip='a,button,input,textarea,select,label,#catch,#shelf,.mixer,.starhunt,#play,#svcPanel,.toy,.gal,[role=tab],.flip,.card,.it,.logocard,.chipb,.cc,.scene,.seat,.node,.stk,.pkg,#hype';
   let t=0;
   document.addEventListener('pointerdown',e=>{
     if(e.target.closest&&e.target.closest(skip))return;
@@ -89,7 +108,7 @@ mod('toy',()=>{
   if(!window.Matter)return;
   const wrap=$('#plan .wrap');if(!wrap)return;
   const sec=document.createElement('div');sec.className='toy';
-  sec.innerHTML='<div class="toy-h"><div><b>Bored? Play.</b><span>Drop creators, poke them'+(fine?', drag them around':'')+'.</span></div><div class="toy-ctl"><button class="btn solid" type="button" id="tDrop">Drop a creator</button><button class="btn" type="button" id="tG">Zero-G</button><button class="btn" type="button" id="tClr">Clear</button></div></div><div class="toy-area" id="tArea"><span class="toy-hint">tap the floor to poke</span></div>';
+  sec.innerHTML='<div class="toy-h"><div><b>Bored? Play.</b><span>Drop creators, poke them'+(fine?', drag them around':'')+'.</span></div><div class="toy-ctl"><button class="btn solid" type="button" id="tDrop">Drop a creator</button><button class="btn" type="button" id="tG">Zero-G</button><button class="btn" type="button" id="tS">Shake</button><button class="btn" type="button" id="tClr">Clear</button></div></div><div class="toy-area" id="tArea"><span class="toy-hint">tap the floor to poke</span></div>';
   wrap.appendChild(sec);
   const area=$('#tArea');
   const {Engine,World,Bodies,Body,Mouse,MouseConstraint,Query}=Matter;
@@ -106,7 +125,7 @@ mod('toy',()=>{
     el.innerHTML=`<svg><use href="#${phone?'i-play':icons[i%6]}"/></svg>`;area.appendChild(el);
     const b=phone?Bodies.rectangle(x,y,w,h,{chamfer:{radius:10},restitution:.5,friction:.2}):Bodies.circle(x,y,r,{restitution:.62,friction:.1});
     Body.setAngularVelocity(b,(Math.random()-.5)*.35);Body.setVelocity(b,{x:(Math.random()-.5)*6,y:2});
-    b.el=el;b.w=w;b.h=h;bodies.push(b);World.add(engine.world,b);
+    b.el=el;b.w=w;b.h=h;bodies.push(b);World.add(engine.world,b);MC.toy&&MC.toy();
     if(bodies.length>48){const o=bodies.shift();World.remove(engine.world,o);o.el.remove()}
   };
   if(fine){const m=Mouse.create(area);['mousewheel','DOMMouseScroll','wheel'].forEach(ev=>area.removeEventListener(ev,m.mousewheel));World.add(engine.world,MouseConstraint.create(engine,{mouse:m,constraint:{stiffness:.2,render:{visible:false}}}))}
@@ -120,6 +139,7 @@ mod('toy',()=>{
   $('#tDrop').onclick=()=>{spawn();spawn();add(2)};
   $('#tG').onclick=e=>{zero=!zero;engine.gravity.y=zero?0:1.1;e.currentTarget.classList.toggle('on',zero);e.currentTarget.textContent=zero?'Gravity back':'Zero-G';
     bodies.forEach(b=>Body.setVelocity(b,{x:(Math.random()-.5)*8,y:zero?-6-Math.random()*4:0}));add(3)};
+  $('#tS').onclick=()=>{bodies.forEach(b=>Body.setVelocity(b,{x:(Math.random()-.5)*22,y:-8-Math.random()*14}));buzz(30);add(2)};
   $('#tClr').onclick=()=>{bodies.splice(0).forEach(b=>{World.remove(engine.world,b);b.el.remove()})};
   let vis=false,started=false,last=performance.now();
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started){started=true;for(let i=0;i<9;i++)setTimeout(()=>spawn(),i*140)}},{threshold:.2}).observe(area);
