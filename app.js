@@ -118,6 +118,8 @@ mod('fx',()=>{
   };
 });
 
+window.MC={burst:(...a)=>burst(...a),rain:(...a)=>rain(...a),shoot:()=>shoot()};
+
 /* ================= CURSOR ================= */
 mod('cursor',()=>{
   if(!fine||reduce)return;
@@ -214,7 +216,7 @@ mod('hero',()=>{
     hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();qx(((e.clientX-r.left)/r.width-.5)*26);qy(-((e.clientY-r.top)/r.height-.5)*20)});
     hero.addEventListener('mouseleave',()=>{qx(0);qy(0)});
   }
-  hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;burst(e.clientX,e.clientY,44)});
+  
   gsap.to('.orbit-wrap',{y:-70,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.bubbles',{y:120,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
 });
